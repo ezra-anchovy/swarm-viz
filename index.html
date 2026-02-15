@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omega Swarm Monitor | Ezra Orchestrator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030712;
+            --card: rgba(17, 24, 39, 0.7);
+            --accent: #3b82f6;
+            --gold: #fbbf24;
+            --emerald: #10b981;
+            --ruby: #ef4444;
+        }
+        body {
+            background: var(--bg);
+            color: #f3f4f6;
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+        }
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-online { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+        .dot-building { background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: pulse 2s infinite; }
+        .dot-queued { background: #4b5563; }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.3);
+            background: rgba(17, 24, 39, 0.9);
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .quality-bar {
+            transition: height 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tighter uppercase mb-2">Omega Swarm <span class="text-blue-500">Monitor</span></h1>
+                <p class="text-slate-500 font-medium tracking-widest uppercase text-xs">Unified Product Control Plane • v2.2</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="glass px-6 py-3 rounded-2xl flex items-center gap-3">
+                    <span class="status-dot dot-online"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest">Ezra Orchestrator</span>
+                </div>
+                <div class="glass px-6 py-3 rounded-2xl flex items-center gap-3">
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest">Active Swarms:</span>
+                    <span class="text-blue-500 text-sm font-black">02</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="glass p-6 rounded-3xl">
+                <span class="text-[10px] text-slate-500 uppercase font-black tracking-widest block mb-1">Total Products</span>
+                <span class="text-3xl font-black text-white">24</span>
+            </div>
+            <div class="glass p-6 rounded-3xl">
+                <span class="text-[10px] text-slate-500 uppercase font-black tracking-widest block mb-1">Target Quality</span>
+                <span class="text-3xl font-black text-emerald-500">9.5/10</span>
+            </div>
+            <div class="glass p-6 rounded-3xl">
+                <span class="text-[10px] text-slate-500 uppercase font-black tracking-widest block mb-1">Build Completed</span>
+                <span class="text-3xl font-black text-gold">08</span>
+            </div>
+            <div class="glass p-6 rounded-3xl">
+                <span class="text-[10px] text-slate-500 uppercase font-black tracking-widest block mb-1">Avg Quality</span>
+                <span class="text-3xl font-black text-blue-500">9.45</span>
+            </div>
+        </div>
+
+        <!-- OMEGA QUALITY CURVE -->
+        <div class="grid grid-cols-1 gap-8 mb-12">
+            <div class="glass p-8 rounded-[2.5rem]">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-xs font-black uppercase tracking-[0.3em] text-slate-600">Omega Progress (Batch 1 & 2 Complete)</h2>
+                    <span class="text-[10px] font-bold text-slate-500 uppercase">24 Product Roadmap</span>
+                </div>
+                <div class="h-48 flex items-end gap-1.5 px-4">
+                    <!-- 8 Products Completed (9.0+) -->
+                    <div class="flex-1 bg-blue-500/10 rounded-t-lg relative group h-full">
+                        <div class="absolute bottom-0 w-full bg-blue-500 rounded-t-lg h-[95%]" title="PolyReceipts: 9.5"></div>
+                    </div>
+                    <div class="flex-1 bg-purple-500/10 rounded-t-lg relative group h-full">
+                        <div class="absolute bottom-0 w-full bg-purple-500 rounded-t-lg h-[92%]" title="Earnings Terminal: 9.2"></div>
+                    </div>
+                    <div class="flex-1 bg-orange-500/10 rounded-t-lg relative group h-full">
+                        <div class="absolute bottom-0 w-full bg-orange-500 rounded-t-lg h-[95%]" title="Habit Forge: 9.5"></div>
+                    </div>
+                    <div class="flex-1 bg-emerald-500/10 rounded-t-lg relative group h-full">
+                        <div class="absolute bottom-0 w-full bg-emerald-500 rounded-t-lg h-[90%]" title="Challenge Ascent: 9.0"></div>
+                    </div>
+                    <div class="flex-1 bg-blue-400/10 rounded-t-lg relative group h-full">
+                        <div class="absolute bottom-0 w-full bg-blue-400 rounded-t-lg h-[93%]" title="PDF Merger: 9.3"></div>
+                    </div>
+                    <div class="flex-1 bg-blue-600/10 rounded-t-lg relative group h-full">
+                        <div class="absolute bottom-0 w-full bg-blue-600 rounded-t-lg h-[95%]" title="DailyBoost: 9.5"></div>
+                    </div>
+                    <div class="flex-1 bg-emerald-600/10 rounded-t-lg relative group h-full">
+                        <div class="absolute bottom-0 w-full bg-emerald-600 rounded-t-lg h-[95%]" title="SnapRecipe: 9.5"></div>
+                    </div>
+                    <div class="flex-1 bg-purple-600/10 rounded-t-lg relative group h-full">
+                        <div class="absolute bottom-0 w-full bg-purple-600 rounded-t-lg h-[95%]" title="MindMood: 9.5"></div>
+                    </div>
+                    <!-- Batch 2 Complete -->
+                    <div class="flex-1 bg-blue-300/10 rounded-t-lg relative h-full"><div class="absolute bottom-0 w-full bg-blue-300 rounded-t-lg h-[95%]"></div></div>
+                    <div class="flex-1 bg-blue-300/10 rounded-t-lg relative h-full"><div class="absolute bottom-0 w-full bg-blue-300 rounded-t-lg h-[95%]"></div></div>
+                    <div class="flex-1 bg-blue-300/10 rounded-t-lg relative h-full"><div class="absolute bottom-0 w-full bg-blue-300 rounded-t-lg h-[95%]"></div></div>
+                    <div class="flex-1 bg-blue-300/10 rounded-t-lg relative h-full"><div class="absolute bottom-0 w-full bg-blue-300 rounded-t-lg h-[95%]"></div></div>
+                    
+                    <!-- Build Queue (Remaining 12) -->
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                    <div class="flex-1 bg-slate-800/10 rounded-t-lg h-full border-t border-dashed border-slate-800"></div>
+                </div>
+                <div class="flex justify-between mt-4 px-4 text-[8px] font-bold text-slate-500 uppercase tracking-widest">
+                    <span>Alpha + Batch 1 & 2 (12/24)</span>
+                    <span>Batch 3 & 4 (12/24)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Logs -->
+        <div class="glass p-8 rounded-[2.5rem]">
+            <h2 class="text-xs font-black uppercase tracking-[0.3em] text-slate-600 mb-6">Execution Telemetry</h2>
+            <div class="space-y-3 mono text-[10px] text-slate-400">
+                <div class="flex gap-4">
+                    <span class="text-emerald-500">[09:37:15]</span>
+                    <span>BUILD: Batch 2 complete. TaskChain, ChatFlow, QuickBet, SportaBet online (9.5/10).</span>
+                </div>
+                <div class="flex gap-4">
+                    <span class="text-emerald-500">[09:34:45]</span>
+                    <span>BUILD: Batch 1 complete. InvoiceFlow live (9.5/10).</span>
+                </div>
+                <div class="flex gap-4">
+                    <span class="text-blue-500">[09:33:12]</span>
+                    <span>LOG: Quality Curve v2.2 live. Monitoring 12 products.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
